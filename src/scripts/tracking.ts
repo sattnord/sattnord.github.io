@@ -10,7 +10,9 @@
  *  - $pageview               (PostHog) à l'ouverture de chaque page
  *  - temps_lecture           secondes de lecture effective (onglet visible), envoyées à chaque sortie d'onglet : additionner
  *  - fiche_pdf_telechargee   clic sur un lien data-track="pdf"
- *  - contact_clic            clic sur un lien data-track="contact" (data-intention : contact | fiche)
+ *  - contact_clic            clic sur un lien data-track="contact" (data-intention : contact | fiche | telephone)
+ *  - langue_changee          clic sur le sélecteur de langue data-track="langue" (langue_cible : fr | en)
+ *  - brevet_clic             clic sur le lien de brevet data-track="brevet"
  * Toutes les propriétés portent : prospect, page, techno, langue (fr | en).
  */
 import type { PostHog } from 'posthog-js';
@@ -57,15 +59,24 @@ if (SITE.posthog.cle) {
       autocapture: false,
       capture_pageview: true,
       capture_pageleave: false,
+      capture_exceptions: true,
       disable_session_recording: true,
       disable_surveys: true,
       advanced_disable_flags: true,
       bootstrap: prospect ? { distinctID: prospect, isIdentifiedID: true } : undefined,
+      // Journaux PostHog : seules les lignes ph.logger ci-dessous sont envoyées (captureConsoleLogs reste désactivé).
+      logs: {
+        serviceName: 'sattnord-site',
+        environment: import.meta.env.DEV ? 'development' : 'production',
+      },
     });
     ph.register({ prospect, techno, langue });
     posthog = ph;
+    ph.logger.info('suivi_initialise', { page: location.pathname, techno, langue });
     for (const [e, p, s] of enAttente.splice(0)) envoyer(e, p, s);
   });
+} else if (import.meta.env.DEV) {
+  console.error('PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once PUBLIC_POSTHOG_PROJECT_TOKEN is configured');
 }
 
 // Temps de lecture : ne compte que lorsque l'onglet est visible.
@@ -86,8 +97,16 @@ document.addEventListener('click', (e) => {
   const lien = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[data-track]');
   if (!lien) return;
   if (lien.dataset.track === 'pdf') {
-    track('fiche_pdf_telechargee', { fichier: lien.pathname.split('/').pop() ?? null });
+    const fichier = lien.pathname.split('/').pop() ?? null;
+    track('fiche_pdf_telechargee', { fichier });
+    posthog?.logger.info('fiche_pdf_clic', { fichier, page: location.pathname });
   } else if (lien.dataset.track === 'contact') {
-    track('contact_clic', { intention: lien.dataset.intention ?? 'contact' });
+    const intention = lien.dataset.intention ?? 'contact';
+    track('contact_clic', { intention });
+    posthog?.logger.info('contact_clic', { intention, page: location.pathname });
+  } else if (lien.dataset.track === 'langue') {
+    track('langue_changee', { langue_cible: lien.hreflang || null });
+  } else if (lien.dataset.track === 'brevet') {
+    track('brevet_clic', { brevet: lien.textContent?.trim() || null });
   }
 });

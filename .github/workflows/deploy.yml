@@ -26,8 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          PUBLIC_ANALYTICS_KEY: ${{ vars.PUBLIC_ANALYTICS_KEY }}
-          PUBLIC_ANALYTICS_HOST: ${{ vars.PUBLIC_ANALYTICS_HOST }}
+          PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.PUBLIC_POSTHOG_PROJECT_TOKEN }}
+          PUBLIC_POSTHOG_HOST: ${{ vars.PUBLIC_POSTHOG_HOST }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

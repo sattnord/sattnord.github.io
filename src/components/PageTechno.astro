@@ -72,7 +72,7 @@ const mailto = (sujet: string) => `mailto:${SITE.contact.email}?subject=${encode
           {d.brevet ? (
             <>
               {d.brevet.lien ? (
-                <a class="numero" href={d.brevet.lien} target="_blank" rel="noopener">{d.brevet.numero}</a>
+                <a class="numero" href={d.brevet.lien} target="_blank" rel="noopener" data-track="brevet">{d.brevet.numero}</a>
               ) : (
                 <span class="numero">{d.brevet.numero}</span>
               )}
