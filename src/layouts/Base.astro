@@ -51,11 +51,11 @@ const [urlFr, urlEn] = lang === 'fr' ? [ici, ailleurs] : [ailleurs, ici];
             {lang === 'fr' ? (
               <>
                 <span class="langues__item langues__item--actif" aria-current="true" title="Français">FR</span>
-                <a class="langues__item" href={alternative} hreflang="en" lang="en" title="English version">EN</a>
+                <a class="langues__item" href={alternative} hreflang="en" lang="en" data-track="langue" title="English version">EN</a>
               </>
             ) : (
               <>
-                <a class="langues__item" href={alternative} hreflang="fr" lang="fr" title="Version française">FR</a>
+                <a class="langues__item" href={alternative} hreflang="fr" lang="fr" data-track="langue" title="Version française">FR</a>
                 <span class="langues__item langues__item--actif" aria-current="true" title="English">EN</span>
               </>
             )}
@@ -81,7 +81,7 @@ const [urlFr, urlEn] = lang === 'fr' ? [ici, ailleurs] : [ailleurs, ici];
           </p>
           <p class="pied__liens">
             <a href={`mailto:${SITE.contact.email}`} data-track="contact" data-intention="contact">{SITE.contact.email}</a><br />
-            <a href={`tel:${SITE.contact.telephone.replace(/\s/g, '')}`}>{SITE.contact.telephone}</a>
+            <a href={`tel:${SITE.contact.telephone.replace(/\s/g, '')}`} data-track="contact" data-intention="telephone">{SITE.contact.telephone}</a>
           </p>
         </div>
         <address class="pied__adresse">

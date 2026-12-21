@@ -14,10 +14,10 @@ export const SITE = {
   },
 
   // Statistiques PostHog (hébergement UE). Laisser la clé vide désactive tout suivi.
-  // La clé de projet PostHog (phc_…) est publique par nature : elle peut figurer ici.
+  // La clé de projet PostHog (phc_…) est publique ; elle est lue dans PUBLIC_POSTHOG_PROJECT_TOKEN (voir .env.example).
   posthog: {
-    cle: '',
-    hote: 'https://eu.i.posthog.com',
+    cle: (import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN ?? '').trim(),
+    hote: import.meta.env.PUBLIC_POSTHOG_HOST || 'https://eu.i.posthog.com',
   },
 
   // false tant que le site n'est pas validé : les moteurs de recherche ne l'indexent pas
