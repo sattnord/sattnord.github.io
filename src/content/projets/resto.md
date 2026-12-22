@@ -8,6 +8,7 @@ stade: "Maturation en cours"
 brevet:
   numero: WO2026109425A1
   lien: https://patents.google.com/patent/WO2026109425A1
+fiche_pdf: resto.pdf
 figure: peigne
 publie: true
 ordre: 4

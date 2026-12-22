@@ -41,7 +41,7 @@ Alexis partage un lien par prospect et suit ce qui est lu : pages vues, temps de
 - Dépôt public : uniquement des informations non confidentielles. Ne publier que des technologies dont le brevet est publié
   ou dont la diffusion a été validée par Alexis (risque de divulgation avant dépôt).
 - Technologies publiées (déc. 2026) : COMMANDO, WAKE UP RADIO, CROSS, RESTO. Textes tirés de la base Notion Technologies
-  et des fiches officielles, réécrits pour des prospects, traduits en anglais. RESTO n'a pas encore de fiche PDF ; pas de fiche anglaise.
+  et des fiches officielles, réécrits pour des prospects, traduits en anglais. Toutes ont une fiche PDF ; en anglais, il manque celle de WAKE UP RADIO.
 
 ## Suivi des prospects
 - Lien par prospect : `?p=<identifiant>` (ex. `?p=ford-motor`), recopié sur les liens internes.

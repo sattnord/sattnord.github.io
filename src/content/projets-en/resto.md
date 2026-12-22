@@ -2,6 +2,7 @@
 accroche: "A multi-frequency fibre-optic laser source that produces a highly stable frequency comb, for LiDAR."
 domaine: Photonics and LiDAR
 stade: "Maturation in progress"
+fiche_pdf: resto-en.pdf
 ---
 
 ## The technology
